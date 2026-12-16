@@ -41,7 +41,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     pytest-instafail
-    pytest-xdist
+    (pytest-xdist.overridePythonAttrs { doCheck = false; })
     pytestCheckHook
   ];
 

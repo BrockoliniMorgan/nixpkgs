@@ -27,6 +27,9 @@
   versionCheckHook,
   zipremove,
 }:
+let
+  packageurl-python' = packageurl-python.overridePythonAttrs { doCheck = false; };
+in
 
 buildPythonPackage (finalAttrs: {
   pname = "python-sbom";
@@ -57,13 +60,13 @@ buildPythonPackage (finalAttrs: {
     hatch-vcs
     hatchling
     installer
-    packageurl-python
+    packageurl-python'
     zipremove
   ];
 
   dependencies = [
     installer
-    packageurl-python
+    packageurl-python'
     packaging
     zipremove
   ];

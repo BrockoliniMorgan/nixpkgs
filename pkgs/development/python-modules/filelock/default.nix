@@ -4,6 +4,8 @@
   fetchFromGitHub,
   hatch-vcs,
   hatchling,
+  hatch-fancy-pypi-readme,
+  python-sbom,
   pytest-asyncio,
   pytest-mock,
   pytest-timeout,
@@ -13,20 +15,24 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "filelock";
-  version = "4.2.4";
+  version = "4.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "filelock";
     tag = finalAttrs.version;
-    hash = "sha256-oN4nr4p/vPpg5620LEpqYILofYl2rpaPN5lJqySR6ZE=";
+    hash = "sha256-rjncnoazYe7+6SncqhDoS9vcoZnpENyu4230AXqk3UI=";
   };
 
   build-system = [
     hatch-vcs
     hatchling
-  ];
+    hatch-fancy-pypi-readme
+    (python-sbom.overridePythonAttrs { doCheck = false; })
+  ]
+  # Currently this is only hatchling, but in case it changes in the future:
+  ++ python-sbom.passthru.optional-dependencies.hatch;
 
   nativeCheckInputs = [
     pytest-asyncio
@@ -39,10 +45,10 @@ buildPythonPackage (finalAttrs: {
 
   disabledTestPaths = [
     # Circular dependency with virtualenv
-    "tests/test_virtualenv.py"
+    "tests/test_installed_package.py"
     # Very prone to timeouts on busy machines
-    "tests/test_filelock.py"
-    "tests/test_read_write.py"
+    # "tests/test_filelock.py"
+    # "tests/test_read_write.py"
   ];
 
   doCheck = !stdenv.hostPlatform.isFreeBSD;
